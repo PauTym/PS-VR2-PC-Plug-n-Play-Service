@@ -38,13 +38,40 @@ Nothing is downloaded. Setup compiles the sources in `src` with the C# compiler 
 4. At the end a **self-test** runs and prints three `[OK]` lines and one `[INFO]` line saying whether the headset
    is currently on. If you see `[FAIL]`, please open an issue and include the output.
 
-## Test
+## Repair or uninstall
 
-1. Switch the headset off and wait about 40 seconds.
-2. Switch the headset on. SteamVR should start after about 10 seconds.
-3. Switch the headset off. SteamVR should close after about 35 seconds.
-4. Right-click the tray icon → **Open log folder**. `watch-<date>.log` contains lines like
-   `HEADSET ON | 3.2 days since last use | SteamVR ... | PS VR2 App ...`.
+Like normal software: **double-click `Setup.cmd` again** (the same file you installed with). Windows asks once
+for admin rights, then Setup detects the existing installation and shows a menu:
+
+| Choice | What happens |
+| --- | --- |
+| 1 Repair | Recompile, set up service and autostart again. Settings are kept. |
+| 2 Uninstall | Remove service, autostart entry and program folder. Setup asks whether settings and logs should be deleted too. |
+| 3 Cancel | Change nothing. |
+
+**Uninstall step by step**
+
+1. Double-click `Setup.cmd` and confirm the Windows admin prompt.
+2. Type `2` (Uninstall) and press Enter.
+3. Answer `y` to also delete settings and logs, or press Enter to keep them (useful for a later reinstall
+   or for a bug report).
+4. Press Enter to close the window. The service, the tray icon and the autostart entry are gone.
+
+**Repair** (type `1`) is the first thing to try if something stops working, for example after a Windows update
+or after you changed `config.ini`. It rebuilds the programs, sets up the service and autostart again and keeps
+your settings.
+
+If you deleted the downloaded folder in the meantime, download the repository again and run `Setup.cmd` from there.
+
+Uninstall without any questions (for scripts), from the repository folder in PowerShell:
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1 -Action Uninstall -RemoveData`
+
+### What Setup changes on your system
+
+- `C:\Program Files\PSVR2Watch` (compiled programs)
+- `C:\ProgramData\PSVR2Watch` (configuration, state, logs)
+- Windows service `PSVR2Watch` (automatic start, restart on failure)
+- Registry value `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\PSVR2Agent`
 
 ## Logs
 
@@ -90,41 +117,6 @@ After changing settings, restart the service (`services.msc` → PS VR2 Watch �
 - List all Sony devices currently present:
   `& "C:\Program Files\PSVR2Watch\PSVR2Watch.exe" --list`
 - Tray menu: **Start SteamVR now**, **Close SteamVR**, **Reload configuration**, **Open log folder**, **Exit agent**.
-
-## Repair or uninstall
-
-Like normal software: **double-click `Setup.cmd` again** (the same file you installed with). Windows asks once
-for admin rights, then Setup detects the existing installation and shows a menu:
-
-| Choice | What happens |
-| --- | --- |
-| 1 Repair | Recompile, set up service and autostart again. Settings are kept. |
-| 2 Uninstall | Remove service, autostart entry and program folder. Setup asks whether settings and logs should be deleted too. |
-| 3 Cancel | Change nothing. |
-
-**Uninstall step by step**
-
-1. Double-click `Setup.cmd` and confirm the Windows admin prompt.
-2. Type `2` (Uninstall) and press Enter.
-3. Answer `y` to also delete settings and logs, or press Enter to keep them (useful for a later reinstall
-   or for a bug report).
-4. Press Enter to close the window. The service, the tray icon and the autostart entry are gone.
-
-**Repair** (type `1`) is the first thing to try if something stops working, for example after a Windows update
-or after you changed `config.ini`. It rebuilds the programs, sets up the service and autostart again and keeps
-your settings.
-
-If you deleted the downloaded folder in the meantime, download the repository again and run `Setup.cmd` from there.
-
-Uninstall without any questions (for scripts), from the repository folder in PowerShell:
-`powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1 -Action Uninstall -RemoveData`
-
-### What Setup changes on your system
-
-- `C:\Program Files\PSVR2Watch` (compiled programs)
-- `C:\ProgramData\PSVR2Watch` (configuration, state, logs)
-- Windows service `PSVR2Watch` (automatic start, restart on failure)
-- Registry value `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\PSVR2Agent`
 
 ## Repository layout
 
