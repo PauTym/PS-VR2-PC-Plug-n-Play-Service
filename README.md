@@ -93,7 +93,8 @@ After changing settings, restart the service (`services.msc` â†’ PS VR2 Watch â†
 
 ## Repair or uninstall
 
-Like normal software: **double-click `Setup.cmd` again.** If PS VR2 Watch is already installed, Setup shows a menu:
+Like normal software: **double-click `Setup.cmd` again** (the same file you installed with). Windows asks once
+for admin rights, then Setup detects the existing installation and shows a menu:
 
 | Choice | What happens |
 | --- | --- |
@@ -101,7 +102,21 @@ Like normal software: **double-click `Setup.cmd` again.** If PS VR2 Watch is alr
 | 2 Uninstall | Remove service, autostart entry and program folder. Setup asks whether settings and logs should be deleted too. |
 | 3 Cancel | Change nothing. |
 
-Unattended uninstall:
+**Uninstall step by step**
+
+1. Double-click `Setup.cmd` and confirm the Windows admin prompt.
+2. Type `2` (Uninstall) and press Enter.
+3. Answer `y` to also delete settings and logs, or press Enter to keep them (useful for a later reinstall
+   or for a bug report).
+4. Press Enter to close the window. The service, the tray icon and the autostart entry are gone.
+
+**Repair** (type `1`) is the first thing to try if something stops working, for example after a Windows update
+or after you changed `config.ini`. It rebuilds the programs, sets up the service and autostart again and keeps
+your settings.
+
+If you deleted the downloaded folder in the meantime, download the repository again and run `Setup.cmd` from there.
+
+Uninstall without any questions (for scripts), from the repository folder in PowerShell:
 `powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1 -Action Uninstall -RemoveData`
 
 ### What Setup changes on your system
